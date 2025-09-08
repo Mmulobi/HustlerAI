@@ -9,38 +9,36 @@ interface HomePageProps {
 }
 
 export function HomePage({ onAuthenticate }: HomePageProps) {
-  const { login } = useAuth();
+  const { signIn, signUp, isLoading } = useAuth();
   const [isSignUp, setIsSignUp] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const handleSignIn = async (email: string, password: string) => {
-    setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // Mock authentication - in real app, validate credentials
-    const userData = {
-      name: 'Mama Grace',
-      email: email
-    };
-    login(userData);
-    onAuthenticate(userData);
-    setIsLoading(false);
+    setAuthError(null);
+    const { error } = await signIn({ email, password });
+    if (error) {
+      setAuthError(error);
+    } else {
+      onAuthenticate({ name: '', email: '' }); // This will be handled by AuthContext
+    }
   };
 
-  const handleSignUp = async (name: string, email: string, password: string) => {
-    setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    // Mock authentication - in real app, create account
-    const userData = {
-      name: name,
-      email: email
-    };
-    login(userData);
-    onAuthenticate(userData);
-    setIsLoading(false);
+  const handleSignUp = async (name: string, email: string, password: string, businessName?: string, businessType?: string, phoneNumber?: string, location?: string) => {
+    setAuthError(null);
+    const { error } = await signUp({ 
+      email, 
+      password, 
+      fullName: name,
+      businessName,
+      businessType,
+      phoneNumber,
+      location
+    });
+    if (error) {
+      setAuthError(error);
+    } else {
+      onAuthenticate({ name: '', email: '' }); // This will be handled by AuthContext
+    }
   };
 
   const features = [
@@ -182,12 +180,14 @@ export function HomePage({ onAuthenticate }: HomePageProps) {
                     onSignUp={handleSignUp}
                     onSwitchToSignIn={() => setIsSignUp(false)}
                     isLoading={isLoading}
+                    error={authError}
                   />
                 ) : (
                   <SignIn 
                     onSignIn={handleSignIn}
                     onSwitchToSignUp={() => setIsSignUp(true)}
                     isLoading={isLoading}
+                    error={authError}
                   />
                 )}
               </div>

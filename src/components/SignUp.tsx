@@ -2,17 +2,22 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Sparkles, Check } from 'lucide-react';
 
 interface SignUpProps {
-  onSignUp: (name: string, email: string, password: string) => void;
+  onSignUp: (name: string, email: string, password: string, businessName?: string, businessType?: string, phoneNumber?: string, location?: string) => void;
   onSwitchToSignIn: () => void;
   isLoading: boolean;
+  error?: string | null;
 }
 
-export function SignUp({ onSignUp, onSwitchToSignIn, isLoading }: SignUpProps) {
+export function SignUp({ onSignUp, onSwitchToSignIn, isLoading, error }: SignUpProps) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
+    businessName: '',
+    businessType: '',
+    phoneNumber: '',
+    location: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -48,7 +53,15 @@ export function SignUp({ onSignUp, onSwitchToSignIn, isLoading }: SignUpProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      onSignUp(formData.name, formData.email, formData.password);
+      onSignUp(
+        formData.name, 
+        formData.email, 
+        formData.password,
+        formData.businessName,
+        formData.businessType,
+        formData.phoneNumber,
+        formData.location
+      );
     }
   };
 
@@ -182,6 +195,72 @@ export function SignUp({ onSignUp, onSwitchToSignIn, isLoading }: SignUpProps) {
           {errors.confirmPassword && <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>}
         </div>
 
+        {/* Business Information */}
+        <div className="space-y-4">
+          <h3 className="text-lg font-semibold text-gray-900">Business Information (Optional)</h3>
+          
+          <div>
+            <label htmlFor="businessName" className="block text-sm font-medium text-gray-700 mb-2">
+              Business Name
+            </label>
+            <input
+              id="businessName"
+              type="text"
+              value={formData.businessName}
+              onChange={(e) => handleInputChange('businessName', e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all duration-200 hover:border-gray-400"
+              placeholder="Enter your business name"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="businessType" className="block text-sm font-medium text-gray-700 mb-2">
+              Business Type
+            </label>
+            <select
+              id="businessType"
+              value={formData.businessType}
+              onChange={(e) => handleInputChange('businessType', e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all duration-200 hover:border-gray-400"
+            >
+              <option value="">Select business type</option>
+              <option value="vegetable_vendor">Vegetable Vendor</option>
+              <option value="small_shop">Small Shop</option>
+              <option value="market_trader">Market Trader</option>
+              <option value="food_vendor">Food Vendor</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-2">
+              Phone Number
+            </label>
+            <input
+              id="phoneNumber"
+              type="tel"
+              value={formData.phoneNumber}
+              onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all duration-200 hover:border-gray-400"
+              placeholder="e.g., +254 712 345 678"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="location" className="block text-sm font-medium text-gray-700 mb-2">
+              Location
+            </label>
+            <input
+              id="location"
+              type="text"
+              value={formData.location}
+              onChange={(e) => handleInputChange('location', e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all duration-200 hover:border-gray-400"
+              placeholder="e.g., Nairobi, Kenya"
+            />
+          </div>
+        </div>
+
         <div className="flex items-start space-x-3">
           <input
             type="checkbox"
@@ -215,6 +294,12 @@ export function SignUp({ onSignUp, onSwitchToSignIn, isLoading }: SignUpProps) {
           )}
         </button>
       </form>
+
+      {error && (
+        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+          <p className="text-sm text-red-600">{error}</p>
+        </div>
+      )}
 
       <div className="mt-8 text-center">
         <p className="text-gray-600">

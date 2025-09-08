@@ -8,6 +8,7 @@ import { CreditTab } from './components/CreditTab';
 import { AIAssistant } from './components/AIAssistant';
 import { HomePage } from './components/HomePage';
 import { LoadingScreen } from './components/LoadingScreen';
+import { DebugAuth } from './components/DebugAuth';
 import { useAuth } from './contexts/AuthContext';
 import { LogOut } from 'lucide-react';
 
@@ -48,6 +49,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-blue-50">
+      <DebugAuth />
+      
       <Sidebar 
         activeTab={activeTab} 
         setActiveTab={setActiveTab}

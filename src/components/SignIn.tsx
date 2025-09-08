@@ -5,9 +5,10 @@ interface SignInProps {
   onSignIn: (email: string, password: string) => void;
   onSwitchToSignUp: () => void;
   isLoading: boolean;
+  error?: string | null;
 }
 
-export function SignIn({ onSignIn, onSwitchToSignUp, isLoading }: SignInProps) {
+export function SignIn({ onSignIn, onSwitchToSignUp, isLoading, error }: SignInProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -122,6 +123,12 @@ export function SignIn({ onSignIn, onSwitchToSignUp, isLoading }: SignInProps) {
           )}
         </button>
       </form>
+
+      {error && (
+        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+          <p className="text-sm text-red-600">{error}</p>
+        </div>
+      )}
 
       <div className="mt-8 text-center">
         <p className="text-gray-600">
